@@ -2970,3 +2970,8 @@ html {
   border: 2px solid transparent;
   background-clip: content-box;
 }
+
+/* Hide the NexT header stripe. */
+.headband {
+  display: none;
+}
