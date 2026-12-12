@@ -1,0 +1,65 @@
+body:has(#topic-map) .post-block {
+  background:rgba(255,253,248,.95)!important;
+  transform:none!important;
+}
+#topic-map{color:#33433f;font:15px/1.5 "Segoe UI","PingFang SC",sans-serif;text-align:left}
+#topic-map *{box-sizing:border-box}
+#topic-map [hidden]{display:none}
+#topic-map .map-tools{display:flex;align-items:center;justify-content:space-between;color:#566860;font-size:14px;margin-bottom:18px}
+.map-tools button{border:0;border-bottom:2px solid transparent;background:none;color:inherit;padding:6px 9px;cursor:pointer;font:inherit}
+.map-tools button[aria-pressed=true]{border-color:#749381;color:#294f40;font-weight:600}
+.map-tree{position:relative}
+.map-tree svg,.map-center,.map-key{display:none}
+.map-label{display:flex;align-items:center;gap:9px;min-height:40px;line-height:1.5}
+#topic-map a{color:inherit;border:0}
+#topic-map a:hover,#topic-map a:focus-visible{color:#196756;text-decoration:underline;text-underline-offset:4px}
+.map-label small,.map-label time{font-size:12px;color:#67766e;font-weight:400}
+.map-label time{margin-left:auto;flex-shrink:0}
+.map-label i{display:block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--tone)}
+.map-group>.map-label{font-weight:600}
+.map-tree>.map-node{border-top:1px solid #dae0d8;padding:8px 0}
+.map-children{margin-left:22px}
+.map-tree>.map-node:nth-of-type(6n+2){--tone:#bd7645}
+.map-tree>.map-node:nth-of-type(6n+3){--tone:#876ab0}
+.map-tree>.map-node:nth-of-type(6n+4){--tone:#71808e}
+.map-tree>.map-node:nth-of-type(6n+5){--tone:#257c72}
+.map-tree>.map-node:nth-of-type(6n+6){--tone:#397cae}
+.map-tree>.map-node:nth-of-type(6n+1){--tone:#688443}
+.is-map .map-tree{background:radial-gradient(#82a39640 .8px,transparent 1px) center/18px 18px}
+.is-map .map-tree svg{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.is-map .map-tree path{stroke:var(--tone,#9cafa8);stroke-width:1.65;fill:none;opacity:.55}
+.is-map .map-tree path.related{stroke-dasharray:4 4;stroke-width:1.5}
+.is-map .map-tree path.lit{opacity:1;stroke-width:2.7}
+.is-map .map-tree text{font:600 12px system-ui;fill:#266e64;paint-order:stroke;stroke:#fffdf8;stroke-width:6px}
+.is-map .map-node,.is-map .map-children{display:contents}
+.is-map .map-center,.is-map .map-label{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;justify-content:center}
+.is-map .map-center{width:70px;height:70px;align-items:center;border-radius:50%;font-weight:600;color:#fff;background:linear-gradient(155deg,#739f91,#345e55 70%);box-shadow:inset 0 1px 3px #fff9,0 0 0 5px #f5faf7,0 0 0 6px #86a99d}
+.is-map .map-label{width:40px;height:40px;align-items:center;gap:0}
+.is-map .map-label span,.is-map .map-label small{position:absolute;white-space:nowrap}
+.is-map .map-label span{top:33px;background:#fffdf8e6;padding:0 3px;font-size:14px}
+.is-map .map-label small{color:white;font-weight:600}
+.is-map .map-label time{display:none}
+.is-map .map-label i{width:15px;height:15px;background:radial-gradient(ellipse at 40% 12%,#ffffff99,transparent 58%),var(--tone);box-shadow:0 1px 4px #25433835,inset 0 0 0 1px #25433815}
+.is-map .map-group>.map-label i{width:30px;height:30px}
+.is-map .map-group>.map-label span{top:40px;font-size:15px}
+.is-map .map-label:is(:hover,:focus-visible,.lit) i{outline:1px solid var(--tone);outline-offset:4px}
+.is-map .map-key{display:flex;justify-content:center;gap:24px;color:#627269;font-size:12px;margin-top:16px}
+.map-key span:before{content:"";display:inline-block;width:23px;vertical-align:middle;margin-right:6px;border-top:2px solid #77988d}
+.map-key span+span:before{border-top-style:dashed}
+.compact.is-map .map-center{display:none}
+.compact.is-map .map-label span{font-size:12px}
+.compact.is-map .map-group>.map-label span{font-size:13px}
+@media(max-width:600px){
+ body:has(#topic-map) .post-block{padding:15px 12px!important}
+ #topic-map .map-tools{font-size:13px;padding:0 4px;margin-bottom:10px}
+ .map-tools button{padding:6px}
+ #topic-map .map-children{margin-left:14px}
+ .map-post .map-label{font-size:13px}
+}
+
+.is-map .map-label span{max-width:128px;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:360px){
+ .compact.is-map .map-label span{max-width:112px}
+}
+#topic-map:not(.is-map) .map-post .map-label{flex-wrap:wrap;gap:4px 8px;padding:6px 0}
+#topic-map:not(.is-map) .map-post span{flex:1;min-width:110px;overflow-wrap:anywhere}
