@@ -1187,9 +1187,6 @@ pre code {
   padding: 2px 5px;
   text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
 }
-.use-motion .menu-item {
-  visibility: hidden;
-}
 .github-corner :hover .octo-arm {
   animation: octocat-wave 560ms ease-in-out;
 }
@@ -2979,4 +2976,23 @@ html {
 /* Hide the NexT header stripe. */
 .headband {
   display: none;
+}
+.article-nav {
+  display: flex;
+  justify-content: center;
+  gap: 2em;
+  margin-bottom: 12px;
+  padding: 10px 0;
+  background: #fffdf9;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.article-nav a {
+  color: #515952;
+  border-bottom: 2px solid transparent;
+}
+.article-nav a[aria-current],
+.article-nav a:hover {
+  color: #345943;
+  border-color: #789780;
 }
