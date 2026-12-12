@@ -2893,12 +2893,17 @@ header.header {
 }
 /* 1. 全屏固定背景图片 */
 body {
-  background: url("/images/a6c3921af3e98de69336610dc26d59a014153130.png");
+  background: url("/images/room-4k.webp");
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-position: center;
   padding-top: 20px;
+}
+@media (max-aspect-ratio: 2/3) {
+  body {
+    background-image: url('/images/room-portrait.webp');
+  }
 }
 /* ===== 第二部分：博客内容透明化（根据参考文章修改优化） ===== */
 /* 文章内容区域 */
