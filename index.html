@@ -226,6 +226,7 @@
 <section id="home-activity" aria-label="Daily Log" hidden>
   <div class="view-head">
     <span class="log-title">Daily Log</span>
+    <span class="day-readout"></span>
     <div class="year">
       <button aria-label="上一年">‹</button><b></b><button aria-label="下一年">›</button>
     </div>
@@ -239,7 +240,7 @@
       <div class="timeline"><div class="days"></div></div>
     </div>
     <div class="key"></div>
-    <div class="detail" aria-live="polite" hidden></div>
+    <div class="detail" id="day-detail" aria-live="polite" hidden></div>
   </div>
 </section>
 <script defer src="/js/home-activity.js"></script>
