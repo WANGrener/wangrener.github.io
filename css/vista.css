@@ -169,9 +169,12 @@ html[data-vista="2"] .sidebar .nav .active>.nav-link{color:var(--link);border-co
  html[data-vista="2"] body:has(.idea-app) .content-wrap{box-sizing:border-box}
 }
 
+/* Contain the last child's margin inside the navigation in both themes. */
+.site-nav:has(.vista-choice){display:flow-root;--choice-gap:12px}
 .vista-choice {
+ box-sizing:border-box;
  display:flex;
- margin:0 12px 13px;
+ margin:0 var(--choice-gap) var(--choice-gap);
  padding:3px;
  border-radius:18px;
  background:linear-gradient(#46739528,#ffffff4a);
@@ -208,7 +211,10 @@ html[data-vista="2"] .sidebar .nav .active>.nav-link{color:var(--link);border-co
 }
 .vista-choice button:focus-visible{outline:2px solid #005390;outline-offset:1px}
 @media(max-width:991px){
- .vista-choice{max-width:340px;margin:2px auto 14px;width:90%;border-radius:24px}
+ /* NexT caches the previous theme's height when opening the menu. */
+ .site-nav:has(.vista-choice){interpolate-size:allow-keywords}
+ body.site-nav-on .site-nav:has(.vista-choice){height:auto}
+ .vista-choice{max-width:400px;margin:2px auto var(--choice-gap);width:calc(100% - 2 * var(--choice-gap));border-radius:24px}
  .vista-choice button{line-height:42px;border-radius:21px}
 }
 
