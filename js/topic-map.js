@@ -12,6 +12,7 @@ const data=[
 ['future','未来与独立','p',390,442,278,235],
 ['growth','个人成长','y',350,251,168,143],
 ['learning','学习与求知','p',464,79,286,60],
+['8','2026 年度总结','b',387,145,219,203],
 ['1','2025 年度总结','b',514,324,286,155],
 ['learn','学习方法','y',593,165,225,310],
 ['6','Study Keys','g',742,75,107,316],
@@ -24,7 +25,7 @@ const data=[
 ['3','Hello World','b',955,440,221,556],
 ['2','第一篇博客','b',1040,345,314,535],
 ['4','test on macbook','b',792,474,314,299]]
-const links='daily:action daily:self self:action self:growth self:life relationships:self relationships:life life:growth life:future future:1 action:growth action:learning growth:learning growth:1 learning:learn learning:1 learn:1 learn:6 learn:ai learn:0 6:ai 6:tools ai:5 ai:tools 5:tools tools:7 tools:blog 0:blog 1:blog blog:3 blog:2 blog:4 2:3'.split(' ').map(s=>s.split(':'))
+const links='daily:action daily:self self:action self:growth self:life relationships:self relationships:life life:growth life:future future:1 action:growth action:learning growth:learning growth:1 growth:8 8:1 8:learning learning:learn learning:1 learn:1 learn:6 learn:ai learn:0 6:ai 6:tools ai:5 ai:tools 5:tools tools:7 tools:blog 0:blog 1:blog blog:3 blog:2 blog:4 2:3'.split(' ').map(s=>s.split(':'))
 const dates=[...new Set([...notes.map(n=>n[1]),...posts.filter(Boolean).map(p=>p[0])])].sort()
 const start=Date.parse('2025-01-01'),step=d=>(Date.parse(d)-start)/86400000
 range.max=step(dates.at(-1));range.value=range.max;range.min=0
