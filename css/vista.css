@@ -296,3 +296,22 @@ html body .main-inner .comments.gitalk-container{background:var(--surface);paddi
 .comments .gt-container .gt-btn{background:var(--accent);border-radius:7px}
 html[data-vista="2"] .comments .gt-container .gt-btn{background:var(--button);color:var(--ink);box-shadow:var(--shadow);border-radius:16px}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* Keep the embedded discussion legible against the wallpaper. */
+.blog-comments {
+  margin: 20px 0 0;
+  padding: clamp(14px, 3vw, 36px);
+  background: rgba(255,255,255,.96);
+  border-radius: 12px;
+  box-shadow: 0 2px 7px #0002;
+  scroll-margin-top: 24px;
+}
+html[data-vista="2"] .blog-comments {
+  background: var(--sheet);
+  border: 1px solid var(--edge);
+  border-radius: var(--round);
+  box-shadow: inset 0 0 0 1px var(--rim), 0 4px 14px #163d5c24;
+  backdrop-filter: blur(14px);
+}
+.blog-comments .comments-fallback { font-size: 13px; color: var(--link, #50565b); }
+.blog-comments .giscus-frame { display: block; width: 100%; border: 0; }
