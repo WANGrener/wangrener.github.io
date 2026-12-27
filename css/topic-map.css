@@ -31,7 +31,43 @@ footer{padding:12px 20px;border-radius:0 0 13px 13px}
 :host(:not(.crystal)) nav button[aria-pressed=true]{background:#e7efe9;box-shadow:none}
 :host(:not(.crystal)) #play,:host(:not(.crystal)) #bars i{background:#537c6b;border-color:#486d5e}
 :host(:not(.crystal)) input{accent-color:#426c5b}
-:host(:not(.crystal)) .orb{filter:saturate(.66)}
+/* 原版 · Graph View */
+:host(:not(.crystal)) main {
+  --article:#668ba9;
+  --project:#54816d;
+  --note:#826d95;
+  --topic:#d19762;
+  color:#343934;
+  box-shadow:0 2px 6px #0002;
+}
+:host(:not(.crystal)) #canvas {
+  background:radial-gradient(#817d6d29 1px,transparent 1.2px) center/21px 21px,#fcfbf7ed;
+}
+:host(:not(.crystal)) .b { --ink:var(--article) }
+:host(:not(.crystal)) .g { --ink:var(--project) }
+:host(:not(.crystal)) .p { --ink:var(--note) }
+:host(:not(.crystal)) .y { --ink:var(--topic) }
+:host(:not(.crystal)) .orb {
+  background:var(--ink);
+  box-shadow:none;
+  text-shadow:none;
+  font-variant-numeric:tabular-nums;
+}
+:host(:not(.crystal)) .node span { text-shadow:none }
+:host(:not(.crystal)) .node:is(.active,:focus-visible) .orb {
+  outline:1.5px solid var(--ink);
+  outline-offset:3px;
+}
+:host(:not(.crystal)) path.edge { stroke:var(--article); stroke-width:1.4 }
+:host(:not(.crystal)) path.edge[stroke="#9875c0"] { stroke:var(--note) }
+:host(:not(.crystal)) path.edge[stroke="#319d95"] { stroke:var(--project) }
+:host(:not(.crystal)) :is(#hint,#scale,footer small,#list small) { color:#62665f }
+:host(:not(.crystal)) :is(.tools,#scope,#full,#play) { box-shadow:none; text-shadow:none }
+:host(:not(.crystal)) #play { border:0; background:var(--project) }
+:host(:not(.crystal)) :is(#full,.tools button,nav button,#scope):hover { background:#edf0eb }
+:host(:not(.crystal)) aside { box-shadow:0 4px 18px #342e211c }
+:host(:not(.crystal)) #list :is(a,button) { color:#364a40; border-color:#e3e4dd }
+:host(:not(.crystal)) #list :is(a,button):hover { color:#23583e; text-decoration:underline }
 :host(:fullscreen) main,:host(.expanded) main{border-radius:0;padding:0}
 @container (max-width:680px){
  header{padding:6px 8px;gap:0}

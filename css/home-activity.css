@@ -101,3 +101,69 @@
  #home-activity .entry-text{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){#home-activity .days button{transition:none}}
+
+/* 原版 · Daily Log */
+html[data-vista="1"] #home-activity {
+  --c0:#54816d;
+  --c1:#668ba9;
+  --c2:#9a86ab;
+  --c3:#d19762;
+  --empty:#e6e6e1;
+  background:rgba(255,253,249,.92);
+  backdrop-filter:blur(7px);
+  color:#393b38;
+  border:0;
+  box-shadow:0 2px 6px #0002;
+  font-family:inherit;
+}
+html[data-vista="1"] #home-activity .view-head {
+  background:none;
+  box-shadow:none;
+  text-shadow:none;
+  padding-bottom:3px;
+  padding-top:16px;
+}
+html[data-vista="1"] #home-activity .log-title {
+  color:#30332f;
+  text-shadow:none;
+  font-weight:600;
+}
+html[data-vista="1"] #home-activity .log-title:before { content:none }
+html[data-vista="1"] #home-activity .year,
+html[data-vista="1"] #home-activity .detail b { color:#3c403b }
+html[data-vista="1"] #home-activity .year button {
+  color:inherit;
+  background:none;
+  box-shadow:none;
+  text-shadow:none;
+  border-radius:5px;
+}
+html[data-vista="1"] #home-activity .year button:disabled { opacity:.28 }
+html[data-vista="1"] #home-activity .year button:enabled:hover {
+  background:#343b3210;
+  color:#222;
+  filter:none;
+}
+html[data-vista="1"] #home-activity :is(.weekdays,.days span,.key,.kind,.day-readout,.detail>div span) { color:#62665f }
+html[data-vista="1"] #home-activity i,
+html[data-vista="1"] #home-activity .kind:before {
+  background:var(--dot,var(--empty));
+  box-shadow:none;
+  border-radius:3px;
+}
+html[data-vista="1"] #home-activity .days button {
+  background:var(--fill);
+  border-radius:3px;
+  box-shadow:none;
+}
+html[data-vista="1"] #home-activity .days button:hover {
+  transform:scale(1.08);
+  filter:brightness(.92);
+}
+html[data-vista="1"] #home-activity :is(.days button[aria-expanded=true],:focus-visible) {
+  outline:2px solid #323931;
+  outline-offset:1px;
+}
+html[data-vista="1"] #home-activity .detail { border-color:#45423226; box-shadow:none }
+html[data-vista="1"] #home-activity .detail a:hover .entry-text,
+html[data-vista="1"] #home-activity .detail a:hover:after { color:#34583e }
